@@ -1,0 +1,25 @@
+{
+    "name": "servicio-autenticacion",
+    "version": "1.0.0",
+    "description": "Servicio web de registro e inicio de sesión (GA7-220501096-AA5-EV01) - Biblioteca Liceísta",
+    "main": "src/server.js",
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "nodemon src/server.js",
+        "memoria": "node src/server.js --memoria"
+    },
+    "author": "Laura Roballo",
+    "license": "ISC",
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.21.1",
+        "express-validator": "^7.2.0",
+        "mongoose": "^8.8.0"
+    },
+    "devDependencies": {
+        "mongodb-memory-server": "^10.1.2",
+        "nodemon": "^3.1.7"
+    }
+}
