@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+    Panel del Bibliotecario (módulo de gestión bibliotecaria).
+    Estructura basada en el prototipo BibliotecarioLayout del proyecto:
+    barra lateral con las opciones del rol, barra superior con el usuario
+    y área de contenido donde se carga cada vista.
+-->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Bibliotecario · Biblioteca Liceísta</title>
+
+    <link href="lib/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="lib/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/panel.css" />
+    <link rel="stylesheet" href="css/frontend.css" />
+</head>
+
+<body>
+    <nav class="navbar navbarBiblioteca">
+        <div class="container">
+            <img src="img/Escudo.png" class="logoBiblioteca" alt="Escudo" />
+            <span class="navbar-brand">Biblioteca Liceísta</span>
+        </div>
+    </nav>
+
+    <div class="panel-layout rol-bibliotecario">
+        <!-- Menú lateral del rol -->
+        <aside class="panel-sidebar oculto" id="barraLateral">
+            <div class="panel-sidebar-header">
+                <i class="bi bi-person-badge rol-icono"></i>
+                <div>
+                    <h5 id="tituloRol">Bibliotecario</h5>
+                    <small>Panel de gestión</small>
+                </div>
+                <button class="btn btn-sm btn-light ms-auto boton-menu" id="botonMenu" aria-label="Menú">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+            <ul class="panel-sidebar-nav" id="menuPanel">
+                <li><a href="#dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li><a href="#libros"><i class="bi bi-journal-bookmark"></i> Consultar Libros</a></li>
+                <li><a href="#prestamos"><i class="bi bi-arrow-left-right"></i> Préstamos</a></li>
+                <li><a href="#devoluciones"><i class="bi bi-arrow-return-left"></i> Devoluciones</a></li>
+                <li><a href="#reservas"><i class="bi bi-calendar-check"></i> Gestionar Reservas</a></li>
+                <li><a href="#usuarios"><i class="bi bi-people"></i> Consultar Usuarios</a></li>
+                <li><a href="#notificaciones"><i class="bi bi-bell"></i> Notificaciones</a></li>
+                <li><a href="#perfil"><i class="bi bi-person-circle"></i> Perfil</a></li>
+            </ul>
+        </aside>
+
+        <!-- Contenido -->
+        <div class="panel-content">
+            <div class="panel-topbar">
+                <span class="rol-pill"><i class="bi bi-person-badge"></i> <span id="pillRol">Bibliotecario</span></span>
+                <div class="panel-topbar-acciones">
+                    <span><i class="bi bi-person"></i> <span id="nombreUsuario"></span></span>
+                    <a href="#" id="cerrarSesion"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a>
+                </div>
+            </div>
+
+            <div id="bannerDemo"></div>
+            <!-- Aquí se dibuja la vista seleccionada en el menú -->
+            <main id="contenidoVista"></main>
+        </div>
+    </div>
+
+    <footer class="footerBiblioteca">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 d-flex align-items-center">
+                    <img src="img/Escudo.png" class="footerLogo" alt="Escudo" />
+                    <div class="ms-3">
+                        <h5 class="mb-0">Colegio Liceo Femenino</h5>
+                        <p class="mb-0">Mercedes Nariño</p>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footerRedes">
+                        <a href="https://www.facebook.com/liceofemenino.mercedesnarino.1/?locale=es_LA" target="_blank" rel="noopener noreferrer"><img src="img/facebook.png" alt="Facebook" /></a>
+                        <a href="https://www.instagram.com/colegiolfcmn5/?hl=es" target="_blank" rel="noopener noreferrer"><img src="img/instagram.png" alt="Instagram" /></a>
+                        <a href="https://www.waze.com/es-419/live-map/directions/colegio-liceo-femenino-mercedes-narino-av.-caracas-greater-norte-23-54-bogota?to=place.w.187367470.1873674698.957925" target="_blank" rel="noopener noreferrer"><img src="img/maps.png" alt="Ubicación" /></a>
+                    </div>
+                    <small>&copy; <span id="anioActual"></span> Biblioteca Liceísta</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/demo.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utilidades.js"></script>
+    <script src="js/vistas/dashboard.js"></script>
+    <script src="js/vistas/libros.js"></script>
+    <script src="js/vistas/prestamos.js"></script>
+    <script src="js/vistas/devoluciones.js"></script>
+    <script src="js/vistas/reservas.js"></script>
+    <script src="js/vistas/usuarios.js"></script>
+    <script src="js/vistas/notificaciones.js"></script>
+    <script src="js/vistas/perfil.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+</html>
