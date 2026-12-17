@@ -1,0 +1,15 @@
+:root {
+    --color-primario: #0a2e63;
+    --color-botones: #c7a04a;
+    --color-fondo: #f5f5f5;
+    --color-fondo-prototipo: #f2f2f2;
+    --color-error: #f12d2d;
+    --color-exito: #2dbe5f;
+    --color-texto: #1d1d1d;
+    --radio: 10px;
+
+    --color-admin: #4c8c4a;
+    --color-bibliotecario: #e08a3c;
+    --color-estudiante: #8965c4;
+    --color-publico: #6fa8dc;
+}

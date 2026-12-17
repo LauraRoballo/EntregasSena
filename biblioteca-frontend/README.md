@@ -1,66 +1,81 @@
-# Front-end – Módulo del Bibliotecario · Biblioteca Liceísta
+# Front-end · Biblioteca Liceísta (Vue 3)
 
 **Evidencia:** GA7-220501096-AA4-EV03 · Componente front-end del proyecto formativo
 **Proyecto:** Sistema de Gestión Bibliotecaria – Colegio Liceo Femenino Mercedes Nariño
-**Tipo de proyecto:** Web · **Tecnologías:** HTML5, CSS3, JavaScript (ES6), Bootstrap 5.3 y Bootstrap Icons
+**Framework:** Vue 3 + Vue Router 4 + Vite 6 · **Estilos:** Bootstrap 5.3, Bootstrap Icons y estilos del prototipo
+**Prototipos:** [Figma – Biblioteca](https://www.figma.com/design/jXpan9unvULO46cQeZIFF7/Biblioteca?node-id=0-1) ·
+contraste pantalla por pantalla en [`docs/CONTRASTE_PROTOTIPOS_FRONTEND.md`](../docs/CONTRASTE_PROTOTIPOS_FRONTEND.md)
 
-## Cómo abrirlo
-1. **Sin instalar nada:** abra `index.html` en el navegador (Chrome, Edge o Firefox).
-   Si la API no está encendida, el sistema entra en **modo demostración** con datos de ejemplo
-   guardados en el navegador, así toda la navegación funciona.
-2. **Conectado a la API del proyecto (AA5-EV03):** en la carpeta `biblioteca-api` ejecute
-   `npm install` y `npm run memoria`; luego abra `index.html`. La dirección de la API se configura en `js/config.js`.
+## Cómo ejecutarlo
 
-Usuario de prueba: **bibliotecaria@liceofemenino.edu.co** · contraseña **Biblio12345**
-(también funciona `admin@liceofemenino.edu.co` · `Admin12345`).
+Requisitos: Node.js 18 o superior.
 
-## Relación con los artefactos del ciclo de software
-| Artefacto | Cómo se refleja en el front-end |
+```bash
+cd biblioteca-frontend
+npm install
+npm run dev          # abre http://localhost:5173
+```
+
+Otros comandos:
+
+| Comando | Qué hace |
 |---|---|
-| Prototipos / diseño (Login y BibliotecarioLayout) | Se reutilizan los mismos estilos del proyecto (`variables.css`, `layout.css`, `components.css`, `pages.css`, `panel.css`): colores institucionales, navbar con escudo, pie de página, tarjeta de login, alerta "Credenciales incorrectas" y panel con barra lateral naranja del rol Bibliotecario. |
-| Casos de uso (actor Bibliotecario) | Cada opción del menú implementa un caso de uso: consultar/gestionar libros, registrar préstamos, registrar devoluciones, gestionar reservas, consultar usuarios, notificaciones y perfil. |
-| Requerimientos funcionales | RF-003 Inicio de sesión · RF-004 Gestión de libros · RF-005 Préstamos · RF-006 Devoluciones · RF-007 Reservas · RF-008 Consulta de usuarios · RF-009 Indicadores del dashboard · RF-010 Notificaciones · RF-011 Políticas por rol. |
-| Diagrama de clases | Las vistas trabajan con las entidades Usuario, Libro, Préstamo, Reserva y Sanción. |
-| Reglas de negocio | El formulario de préstamo muestra el límite de libros y días según el rol (RN-01, RN-02); solo se ofrecen libros disponibles (RN-03); las reservas se muestran por turno (RN-09); las sanciones por retraso se cobran desde Notificaciones (RN-05). |
-| Requerimientos no funcionales | RN-003 interfaz clara con íconos y mensajes · RN-007 compatible con Chrome, Edge y Firefox y adaptable a tabletas (diseño responsive). |
+| `npm run build` | Genera la versión de producción en `dist/` |
+| `npm run preview` | Sirve la versión de `dist/` en http://localhost:4173 |
+| `npm run build:portable` | Genera `dist-portable/index.html`, un solo archivo que se abre con doble clic |
+| `npm run formato` | Da formato al código con Prettier |
 
-## Navegación
-```
-index.html (Login)
-   └── panel.html
-         #dashboard       Indicadores y préstamos recientes
-         #libros          Consultar, registrar, editar y eliminar libros
-         #prestamos       Registrar préstamos y consultarlos por estado
-         #devoluciones    Registrar devoluciones (calcula retraso y multa)
-         #reservas        Cola de reservas: registrar y cancelar
-         #usuarios        Consultar usuarios por rol o nombre
-         #notificaciones  Préstamos vencidos, reservas listas y sanciones por cobrar
-         #perfil          Datos del usuario
-```
-La navegación se hace con el *hash* de la URL, por lo que funcionan los botones Atrás/Adelante del navegador.
+**Sin la API encendida** el front-end entra en *modo demostración*: usa datos de ejemplo guardados en el navegador, así toda la navegación funciona.
+**Con la API** (carpeta raíz del repositorio: `npm install` y `npm start`), el front-end la usa en `http://localhost:3000/api`. Se puede cambiar con la variable `VITE_URL_API` en un archivo `.env`.
+
+Usuarios de prueba: **bibliotecaria@liceofemenino.edu.co** · `Biblio12345` y **admin@liceofemenino.edu.co** · `Admin12345`.
+En la recuperación de contraseña, como no hay servidor de correo, el código de verificación se muestra en un aviso en pantalla (modo demostración y desarrollo).
+
+## Pantallas y rutas
+
+| Ruta | Vista | Origen |
+|---|---|---|
+| `#/login` | Inicio de sesión | Prototipo Figma "Login" / "Credenciales incorrectas" |
+| `#/registro` | Crear cuenta | Prototipo Figma "Registro" |
+| `#/recuperar-contrasena` | Recuperar contraseña | Prototipo Figma "Olvido su contraseña" |
+| `#/validar-codigo` | Validar código | Prototipo Figma "Validar código" / "Código incorrecto" |
+| `#/cambiar-contrasena` | Cambiar contraseña | Prototipo Figma "Cambiar contraseña" / "Contraseña inválida" / "Contraseña diferente" |
+| `#/contrasena-restablecida` | Contraseña restablecida | Prototipo Figma "Contraseña correcta" |
+| `#/panel/dashboard` | Indicadores | RF-009 |
+| `#/panel/libros` | Consultar, registrar, editar y eliminar libros | RF-004 |
+| `#/panel/prestamos` | Registrar y consultar préstamos | RF-005, RF-011 |
+| `#/panel/devoluciones` | Registrar devoluciones (retraso y multa) | RF-006 |
+| `#/panel/reservas` | Cola de reservas | RF-007 |
+| `#/panel/usuarios` | Consultar usuarios | RF-008 |
+| `#/panel/notificaciones` | Vencidos, reservas listas y sanciones | RF-010 |
+| `#/panel/perfil` | Datos del usuario | RF-003 |
 
 ## Estructura
+
 ```
 biblioteca-frontend/
-├── index.html            Inicio de sesión
-├── panel.html            Panel del bibliotecario (layout con menú lateral)
-├── css/                  Estilos del proyecto + frontend.css (estados, mensajes, filtros)
-├── img/                  Escudo e íconos institucionales
-├── lib/                  Bootstrap e íconos (copia local, funciona sin internet)
-└── js/
-    ├── config.js         URL de la API
-    ├── api.js            Cliente fetch: token JWT, manejo de errores y modo demostración
-    ├── demo.js           Simulación de la API con localStorage
-    ├── login.js          Validación y envío del formulario de login
-    ├── utilidades.js     Formatos de fecha/moneda, estados, mensajes y escape de HTML
-    ├── panel.js          Sesión, menú y enrutamiento de vistas
-    └── vistas/           Una vista por opción del menú
+├── index.html              Punto de entrada (Vue monta la app en #app)
+├── vite.config.js          Configuración de Vite
+├── package.json            Dependencias y comandos
+├── public/                 Ícono de la pestaña
+└── src/
+    ├── main.js             Crea la app Vue y registra el router y los estilos
+    ├── App.vue             Componente raíz
+    ├── router/             Rutas y guardas de acceso
+    ├── layouts/            AuthLayout (pantallas de cuenta) y PanelLayout (menú del Bibliotecario)
+    ├── components/         Componentes reutilizables (encabezado, pie, alertas, campo de contraseña…)
+    ├── views/auth/         6 pantallas del prototipo
+    ├── views/panel/        8 vistas del panel
+    ├── services/           api.js (fetch + JWT), sesion.js, demo.js, avisos.js, carga.js, recuperacion.js
+    ├── utils/formato.js    Fechas, moneda y reglas de contraseña
+    └── assets/             Estilos del proyecto (css/) e imágenes (img/)
 ```
 
 ## Estándares de codificación
-- Comentarios de documentación en cada archivo y función.
-- `lowerCamelCase` para variables y funciones; `UpperCamelCase` para los módulos de vistas (`VistaLibros`, `Api`…).
-- Indentación de 4 espacios, punto y coma al final de cada instrucción y comillas simples.
-- Funciones pequeñas con una sola tarea; errores capturados con `try/catch` y mostrados al usuario.
-- Todo texto que viene de la API se escapa antes de insertarlo en el HTML.
-- Formato verificado con Prettier (configuración en `.prettierrc`: 4 espacios, comillas simples, punto y coma, 120 columnas).
+
+- Componentes de un solo archivo (`.vue`) con `<script setup>` (Composition API).
+- Nombres de componentes en `UpperCamelCase` (`LoginView.vue`, `CampoContrasena.vue`); variables y funciones en `lowerCamelCase`.
+- Comentario de documentación al inicio de cada archivo y en las funciones.
+- Indentación de 4 espacios, comillas simples y punto y coma (Prettier, `.prettierrc`).
+- Vue escapa automáticamente el texto que viene de la API, lo que evita inyección de HTML.
+- Errores de la API capturados con `try/catch` y mostrados al usuario con alertas o avisos.

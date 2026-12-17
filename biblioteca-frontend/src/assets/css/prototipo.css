@@ -1,0 +1,355 @@
+/*==================================================
+    ESTILOS DEL PROTOTIPO EN FIGMA (archivo "Biblioteca")
+    Encabezado, pie de página, pantallas de cuenta y alertas
+    con las medidas y colores de los marcos Web y Móvil.
+==================================================*/
+
+body {
+    background: var(--color-fondo-prototipo);
+    font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+.layoutAuth,
+.layoutPanel {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*--------- Encabezado: escudo a la izquierda, título centrado ---------*/
+.encabezadoPrototipo {
+    background: var(--color-primario);
+    min-height: 100px;
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+.encabezadoLogo img {
+    width: 80px;
+}
+.encabezadoTitulo {
+    margin: 0;
+    text-align: center;
+    color: white;
+    font-weight: 300;
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    letter-spacing: 1px;
+}
+
+/*--------- Pie de página ---------*/
+.piePrototipo {
+    background: var(--color-primario);
+    color: white;
+    padding: 30px 0 40px;
+    margin-top: auto;
+}
+.pieEnlaces {
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+}
+.pieEnlaces a {
+    color: white;
+    text-decoration: none;
+    font-weight: 300;
+    line-height: 1.6;
+}
+.pieEnlaces a:hover {
+    color: var(--color-botones);
+}
+.pieRedes {
+    display: flex;
+    gap: 18px;
+    font-size: 22px;
+    padding-top: 30px;
+}
+.pieRedes a {
+    color: white;
+    transition: 0.2s;
+}
+.pieRedes a:hover {
+    color: var(--color-botones);
+    transform: scale(1.1);
+}
+.pieColegio {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.pieColegio img {
+    width: 90px;
+}
+.pieColegio h5 {
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 6px 0 4px;
+}
+.pieColegio small {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/*--------- Pantallas de cuenta ---------*/
+.paginaAuth {
+    flex: 1;
+    padding: 50px 20px 70px;
+}
+.contenedorAuth {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.contenedorAngosto {
+    max-width: 420px;
+    text-align: center;
+}
+.tituloAuth {
+    text-align: center;
+    font-weight: 400;
+    font-size: 1.8rem;
+    margin-bottom: 45px;
+    color: var(--color-texto);
+}
+.formAuth {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.formAuth .form-control,
+.formAuth .campoContrasena {
+    max-width: 360px;
+    width: 100%;
+}
+.paginaAuth .form-control {
+    border: 1px solid #5b6f99;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    height: 44px;
+    background: white;
+}
+.paginaAuth label {
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: block;
+    text-align: left;
+}
+.mensajeCampo {
+    min-height: 22px;
+    font-size: 13px;
+    color: var(--color-error);
+    text-align: left;
+    width: 100%;
+    max-width: 360px;
+}
+.paginaAuth .botonPrincipal {
+    margin-top: 14px;
+    font-weight: 600;
+}
+a.botonPrincipal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+.enlaceAuth {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--color-texto);
+    text-decoration: none;
+}
+.enlaceAuth:hover {
+    color: var(--color-botones);
+    text-decoration: underline;
+}
+.pruebaAuth {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #777;
+}
+.textoAuth {
+    font-size: 16px;
+    color: #333;
+    margin-top: 20px;
+}
+
+/* Avatar amarillo del prototipo Registro */
+.avatarRegistro {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #ffc20e;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    margin: 0 auto 20px;
+}
+.formRegistro .row > div {
+    margin-bottom: 10px;
+}
+.formRegistro .form-select.form-control {
+    padding-right: 2.25rem;
+}
+
+/* Íconos de candado de las pantallas de recuperación */
+.iconoCandado {
+    font-size: 130px;
+    line-height: 1;
+    color: #ffd21f;
+    -webkit-text-stroke: 3px #1d1d1d;
+}
+.iconoCandado.iconoExito {
+    color: #ffd21f;
+}
+
+/* Casillas del código de verificación */
+.casillasCodigo {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+.casillasCodigo .codigoOTP {
+    width: 56px;
+    height: 56px;
+    background: #d9d9d9;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    margin: 0;
+}
+.casillasCodigo .codigoOTP:focus {
+    background: white;
+    border-color: var(--color-botones);
+}
+
+/* Campo de contraseña con botón de ojo */
+.campoContrasena {
+    position: relative;
+}
+.campoContrasena .form-control {
+    padding-right: 48px;
+}
+.botonOjo {
+    position: absolute;
+    right: 10px;
+    top: 6px;
+    border: none;
+    background: none;
+    font-size: 22px;
+    color: #1d1d1d;
+}
+.campoContrasena + .campoContrasena,
+.formAuth label + .campoContrasena {
+    margin-top: 16px;
+}
+
+/* Requisitos de la contraseña */
+.reglasContrasena {
+    margin-top: 25px;
+    font-size: 15px;
+}
+.reglasContrasena ul {
+    list-style: none;
+    padding-left: 10px;
+    margin: 0;
+}
+.reglasContrasena li {
+    color: #333;
+}
+.reglasContrasena li.cumple {
+    color: #1f7a3f;
+    font-weight: 600;
+}
+
+/*--------- Alertas del prototipo (roja de error y verde de éxito) ---------*/
+.alertaPrototipo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: white;
+    padding: 18px 22px;
+    border-radius: 4px;
+    text-align: left;
+    max-width: 540px;
+    margin: 0 auto 25px;
+}
+.alertaPrototipo h5 {
+    font-weight: 700;
+    margin: 0 0 4px;
+    font-size: 1.4rem;
+}
+.alertaPrototipo p {
+    margin: 0;
+    font-size: 14px;
+}
+.alertaPrototipo-error {
+    background: #f12d2d;
+}
+.alertaPrototipo-exito {
+    background: #4cd94c;
+}
+.alertaPrototipoIcono {
+    font-size: 44px;
+}
+.alertaPrototipoCerrar {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+}
+.alertaPrototipo.flotante {
+    position: fixed;
+    top: 120px;
+    right: 30px;
+    width: 420px;
+    max-width: calc(100% - 40px);
+    margin: 0;
+    z-index: 1500;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/*--------- Panel ---------*/
+.layoutPanel .panel-layout {
+    flex: 1;
+}
+
+/* Transición de los avisos */
+.aviso-enter-active,
+.aviso-leave-active {
+    transition: all 0.3s ease;
+}
+.aviso-enter-from,
+.aviso-leave-to {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+/*--------- Móvil (marcos de 393 px del prototipo) ---------*/
+@media (max-width: 576px) {
+    .encabezadoPrototipo {
+        grid-template-columns: 60px 1fr 10px;
+        min-height: 80px;
+        padding: 0 12px;
+    }
+    .encabezadoLogo img {
+        width: 50px;
+    }
+    .alertaPrototipo.flotante {
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+    }
+    .casillasCodigo {
+        gap: 8px;
+    }
+    .casillasCodigo .codigoOTP {
+        width: 44px;
+        height: 50px;
+    }
+    .iconoCandado {
+        font-size: 90px;
+    }
+}

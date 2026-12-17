@@ -6,6 +6,12 @@ API del Sistema de Gestión Bibliotecaria del Colegio Liceo Femenino Mercedes Na
 Gestiona: autenticación, usuarios, libros, préstamos, devoluciones, reservas, sanciones,
 notificaciones y estadísticas. La documentación de cada servicio está en [`docs/API.md`](docs/API.md).
 
+## Front-end (evidencia GA7-220501096-AA4-EV03)
+El componente front-end está en [`biblioteca-frontend/`](biblioteca-frontend/README.md) y se construyó con el framework
+**Vue 3** (Vue Router + Vite + Bootstrap) a partir de los prototipos de Figma. El contraste pantalla por pantalla entre
+prototipos e implementación está en [`docs/CONTRASTE_PROTOTIPOS_FRONTEND.md`](docs/CONTRASTE_PROTOTIPOS_FRONTEND.md)
+(también en PDF) y las capturas del funcionamiento en [`capturas/`](capturas/).
+
 ## Requisitos
 - Node.js 18 o superior (`node -v`, `npm -v`)
 - MongoDB local o una base de datos en MongoDB Atlas *(opcional: ver "modo memoria")*

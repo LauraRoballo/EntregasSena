@@ -1,0 +1,112 @@
+/*==================================================
+    ESTILOS PROPIOS DEL FRONT-END (complementan los
+    estilos del proyecto: variables, layout, components,
+    pages y panel)
+==================================================*/
+
+/* Banner que avisa cuando se trabaja sin conexión con la API */
+.banner-demo {
+    background: #fff4d6;
+    border-left: 5px solid var(--color-botones);
+    color: #6b5313;
+    padding: 10px 18px;
+    font-size: 13px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Estados con colores (badges) */
+.estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.estado-ok {
+    background: #e3f6ea;
+    color: #1f7a3f;
+}
+.estado-alerta {
+    background: #fdecea;
+    color: #b3261e;
+}
+.estado-pendiente {
+    background: #fff4d6;
+    color: #8a6512;
+}
+.estado-neutro {
+    background: #ececec;
+    color: #555;
+}
+
+.filtros-tabla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.acciones-tabla .btn {
+    margin-right: 4px;
+}
+
+.texto-vacio {
+    color: #888;
+    text-align: center;
+    padding: 25px 0;
+}
+
+/* Cargando */
+.cargando {
+    text-align: center;
+    padding: 40px 0;
+    color: #777;
+}
+
+/* Mensajes flotantes de éxito o error (se apilan uno debajo del otro) */
+#contenedorAvisos {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.toast-biblioteca {
+    min-width: 300px;
+    max-width: 420px;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    font-size: 14px;
+}
+.toast-exito {
+    background: var(--color-exito);
+}
+.toast-error {
+    background: var(--color-error);
+}
+
+/* Botón principal de ancho automático para formularios del panel */
+.panel-card .botonPrincipal,
+.panel-titulo .botonPrincipal {
+    width: auto;
+    padding: 0 24px;
+}
+
+/* Barra lateral: botón para mostrar el menú en pantallas pequeñas */
+.boton-menu {
+    display: none;
+}
+@media (max-width: 900px) {
+    .boton-menu {
+        display: inline-block;
+    }
+    .panel-sidebar.oculto .panel-sidebar-nav {
+        display: none;
+    }
+}

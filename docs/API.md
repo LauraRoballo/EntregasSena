@@ -19,7 +19,7 @@ Todas las respuestas son JSON con la misma estructura:
 ```
 
 ### Autenticación
-Excepto `GET /api` y `POST /api/auth/login`, todos los servicios exigen el encabezado:
+Excepto `GET /api` y los servicios públicos de `/api/auth` (login, registro, recuperar, validar-codigo y restablecer), todos los servicios exigen el encabezado:
 
 ```
 Authorization: Bearer <token recibido en el login>
@@ -87,6 +87,17 @@ Errores: 400 (campos vacíos), 401 `Error en la autenticación: correo o contras
 `GET /api/auth/perfil` · Cualquier rol. Devuelve los datos del dueño del token (sin contraseña). Error: 401.
 
 ---
+
+### 2.3 Crear cuenta
+`POST /api/auth/registro` · Público (prototipo "Registro"). Cuerpo: `nombre`, `apellido`, `fechaNacimiento` (AAAA-MM-DD),
+`rol` (`Alumno` o `Docente`), `correo`, `contrasena` (mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial `!@#$%&`).
+Respuesta 201 con el usuario sin contraseña. Errores: 400 datos inválidos, 409 correo ya registrado.
+
+### 2.4 Recuperar contraseña
+1. `POST /api/auth/recuperar` · cuerpo `{ correo }`. Genera un código de 6 dígitos, válido 15 minutos, guardado cifrado.
+   Mientras no haya servicio de correo, fuera de producción la respuesta incluye `datos.codigoPrueba`. Error 404 si el correo no existe.
+2. `POST /api/auth/validar-codigo` · cuerpo `{ correo, codigo }`. Devuelve `datos.tokenRestablecer` (válido 15 minutos). Error 400 "Código incorrecto" o código vencido.
+3. `POST /api/auth/restablecer` · cuerpo `{ tokenRestablecer, contrasena }`. Cambia la contraseña. Error 400 si el token no es válido o la contraseña no cumple la política.
 
 ## 3. Usuarios – `/api/usuarios` (RF-001, RF-008)
 

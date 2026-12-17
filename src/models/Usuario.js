@@ -19,6 +19,11 @@ const usuarioSchema = new mongoose.Schema(
             trim: true
         },
         telefono: { type: String, trim: true },
+        // Campo del prototipo "Registro"
+        fechaNacimiento: { type: Date },
+        // Recuperación de contraseña (prototipos "Olvidó su contraseña" y "Validar código")
+        codigoRecuperacion: { type: String, select: false },
+        codigoExpira: { type: Date, select: false },
         // select: false evita que la contraseña se devuelva en las consultas
         contrasena: { type: String, required: true, select: false },
         rol: {

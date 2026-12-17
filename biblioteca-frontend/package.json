@@ -1,0 +1,27 @@
+{
+    "name": "biblioteca-liceista-frontend",
+    "version": "2.0.0",
+    "private": true,
+    "description": "Componente front-end del Sistema de Gestión Bibliotecaria (Vue 3 + Vite + Vue Router + Bootstrap 5)",
+    "author": "Laura Roballo",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "formato": "prettier --write \"src/**/*.{js,vue,css}\"",
+        "build:portable": "vite build --mode portable"
+    },
+    "dependencies": {
+        "bootstrap": "5.3",
+        "bootstrap-icons": "^1.13.2",
+        "vue": "^3.5.47",
+        "vue-router": "^4.6.5"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^6.1.1",
+        "prettier": "^3.10.3",
+        "vite": "^6.4.6",
+        "vite-plugin-singlefile": "^2.3.4"
+    }
+}
