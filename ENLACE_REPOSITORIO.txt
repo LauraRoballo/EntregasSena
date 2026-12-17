@@ -2,4 +2,5 @@
 Enlace del repositorio:
 https://github.com/LauraRoballo/EntregasSena.git
 
-
+Enlace de los prototipos (Figma):
+https://www.figma.com/design/jXpan9unvULO46cQeZIFF7/Biblioteca?node-id=0-1
